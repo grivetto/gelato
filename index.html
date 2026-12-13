@@ -5,33 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gelateria d'Antan Torino | Tre Coni Gambero Rosso</title>
   <meta name="description" content="Gelateria D'Antan dove poter gustare il gelato artigianale tra i migliori d'Italia. Tre Coni Gambero Rosso. Siamo a Torino in via N. Fabrizi, 37/C.">
-  
+
   <!-- Font loader placeholder - we load dynamically in JS to prevent bloat, but put preconnect for efficiency -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
+
   <link rel="stylesheet" href="style.css">
+  <style>
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(127, 127, 127, 0.14);
+      border: 1px solid rgba(127, 127, 127, 0.25);
+      margin-left: 12px;
+      vertical-align: middle;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+    .lang-btn img {
+      width: 16px;
+      height: 11px;
+      border-radius: 2px;
+      object-fit: cover;
+      display: block;
+    }
+    .lang-btn:hover { opacity: 1; }
+    .lang-btn.active {
+      opacity: 1;
+      background: var(--primary-color, #c86d51);
+      color: #fff;
+    }
+    @media (max-width: 768px) {
+      .lang-switcher { margin-left: auto; margin-right: 12px; }
+    }
+  </style>
 </head>
 <body class="theme-modern">
-  
+
   <!-- Theme Presenter Dashboard (Floating Glassmorphic Control Bar) -->
   <div id="presenter-dashboard" class="presenter-dock">
     <div class="dock-header">
-      <span class="dock-title">Seleziona Stile</span>
-      <span class="dock-sub">Scegli tra i 3 restyling della Gelateria d'Antan</span>
+      <span class="dock-title" data-i18n="dock_title">Seleziona Stile</span>
+      <span class="dock-sub" data-i18n="dock_sub">Scegli tra i 3 restyling della Gelateria d'Antan</span>
     </div>
     <div class="dock-options">
       <button id="btn-theme-modern" class="dock-btn active" onclick="switchTheme('modern')">
         <span class="btn-icon">✨</span>
-        <span class="btn-label">Moderno</span>
+        <span class="btn-label" data-i18n="theme_modern">Moderno</span>
       </button>
       <button id="btn-theme-futuristic" class="dock-btn" onclick="switchTheme('futuristic')">
         <span class="btn-icon">🚀</span>
-        <span class="btn-label">Futuristico</span>
+        <span class="btn-label" data-i18n="theme_futuristic">Futuristico</span>
       </button>
       <button id="btn-theme-retro" class="dock-btn" onclick="switchTheme('retro')">
         <span class="btn-icon">🍦</span>
-        <span class="btn-label">Retrò</span>
+        <span class="btn-label" data-i18n="theme_retro">Retrò</span>
       </button>
     </div>
     <div id="theme-details" class="dock-details">
@@ -44,21 +90,33 @@
     <div class="header-container">
       <a href="#" class="logo-link">
         <span class="logo-title">Gelateria d'Antan</span>
-        <span class="logo-subtitle">Torino</span>
+        <span class="logo-subtitle" data-i18n="city">Torino</span>
       </a>
-      
+
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="it" onclick="setLanguage('it')" title="Italiano">
+          <img src="https://flagcdn.com/w40/it.png" alt="IT"><span>IT</span>
+        </button>
+        <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">
+          <img src="https://flagcdn.com/w40/es.png" alt="ES"><span>ES</span>
+        </button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">
+          <img src="https://flagcdn.com/w40/gb.png" alt="EN"><span>EN</span>
+        </button>
+      </div>
+
       <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      
+
       <nav class="main-nav" id="main-nav">
         <ul>
-          <li><a href="#chi-siamo" class="nav-link">Chi Siamo</a></li>
-          <li><a href="#produzione" class="nav-link">La Gelateria</a></li>
-          <li><a href="#servizi" class="nav-link">Servizi</a></li>
-          <li><a href="#contatti" class="nav-link">Contatti</a></li>
+          <li><a href="#chi-siamo" class="nav-link" data-i18n="nav_about">Chi Siamo</a></li>
+          <li><a href="#produzione" class="nav-link" data-i18n="nav_shop">La Gelateria</a></li>
+          <li><a href="#servizi" class="nav-link" data-i18n="nav_services">Servizi</a></li>
+          <li><a href="#contatti" class="nav-link" data-i18n="nav_contact">Contatti</a></li>
           <li><a href="https://www.instagram.com/gelateriadantan/" target="_blank" rel="noopener" class="nav-link instagram-link">Instagram →</a></li>
         </ul>
       </nav>
@@ -73,14 +131,14 @@
     <section class="hero-section" id="hero">
       <div class="hero-container">
         <div class="hero-content">
-          <span class="hero-badge">Tre Coni Gambero Rosso</span>
-          <h1 class="hero-title">Il Gelato è la mia passione e lo faccio molto bene!</h1>
-          <p class="hero-description">
+          <span class="hero-badge" data-i18n="hero_badge">Tre Coni Gambero Rosso</span>
+          <h1 class="hero-title" data-i18n="hero_title">Il Gelato è la mia passione e lo faccio molto bene!</h1>
+          <p class="hero-description" data-i18n="hero_desc">
             Mi chiamo Nicolò Arietti e unisco artigianalità e sperimentazione per creare un gelato unico nel suo genere.
           </p>
           <div class="hero-actions">
-            <a href="#contatti" class="btn btn-primary" id="cta-visit">Vieni a trovarci</a>
-            <a href="#produzione" class="btn btn-secondary" id="cta-discover">Scopri la produzione</a>
+            <a href="#contatti" class="btn btn-primary" id="cta-visit" data-i18n="cta_visit">Vieni a trovarci</a>
+            <a href="#produzione" class="btn btn-secondary" id="cta-discover" data-i18n="cta_discover">Scopri la produzione</a>
           </div>
         </div>
         <div class="hero-image-wrapper">
@@ -95,22 +153,22 @@
         <div class="award-item">
           <div class="award-icon">🏆</div>
           <div class="award-text">
-            <h3>Tre Coni Gambero Rosso</h3>
-            <p>Riconosciuti tra le migliori gelaterie d'Italia</p>
+            <h3 data-i18n="award_1_title">Tre Coni Gambero Rosso</h3>
+            <p data-i18n="award_1_desc">Riconosciuti tra le migliori gelaterie d'Italia</p>
           </div>
         </div>
         <div class="award-item">
           <div class="award-icon">🍃</div>
           <div class="award-text">
-            <h3>Ingredienti Locali</h3>
-            <p>Materie prime selezionate e di stagione</p>
+            <h3 data-i18n="award_2_title">Ingredienti Locali</h3>
+            <p data-i18n="award_2_desc">Materie prime selezionate e di stagione</p>
           </div>
         </div>
         <div class="award-item">
           <div class="award-icon">🍦</div>
           <div class="award-text">
-            <h3>Cura Intolleranze</h3>
-            <p>Ampia scelta senza lattosio e gluten free</p>
+            <h3 data-i18n="award_3_title">Cura Intolleranze</h3>
+            <p data-i18n="award_3_desc">Ampia scelta senza lattosio e gluten free</p>
           </div>
         </div>
       </div>
@@ -119,9 +177,9 @@
     <!-- Production Section (La Gelateria) -->
     <section class="production-section" id="produzione">
       <div class="section-header">
-        <span class="section-subtitle">Alta Qualità</span>
-        <h2 class="section-title">La Nostra Produzione</h2>
-        <p class="section-description">
+        <span class="section-subtitle" data-i18n="prod_sub">Alta Qualità</span>
+        <h2 class="section-title" data-i18n="prod_title">La Nostra Produzione</h2>
+        <p class="section-description" data-i18n="prod_desc">
           Ogni nostra creazione nasce da ingredienti freschissimi, rispetto per la stagionalità e un tocco di innovazione gastronomica.
         </p>
       </div>
@@ -132,8 +190,8 @@
             <img src="assets/gelato_hero.png" alt="Gelato Artigianale e Gastronomico" class="product-image">
           </div>
           <div class="product-info">
-            <h3 class="product-title">Gelato Artigianale &amp; Gastronomico</h3>
-            <p class="product-text">
+            <h3 class="product-title" data-i18n="card_1_title">Gelato Artigianale &amp; Gastronomico</h3>
+            <p class="product-text" data-i18n="card_1_desc">
               Il classico gelato italiano interpretato con creatività e il nostro gelato gastronomico pensato per abbinamenti salati e alta cucina.
             </p>
           </div>
@@ -144,11 +202,11 @@
             <img src="assets/gelato_cake.png" alt="Torte Gelato e Semifreddi" class="product-image">
           </div>
           <div class="product-info">
-            <h3 class="product-title">Torte Gelato &amp; Semifreddi</h3>
-            <p class="product-text">
+            <h3 class="product-title" data-i18n="card_2_title">Torte Gelato &amp; Semifreddi</h3>
+            <p class="product-text" data-i18n="card_2_desc">
               Basi di soffice pan di spagna combinate con mousse e semifreddi d'eccellenza, ideali per compleanni ed eventi speciali.
             </p>
-            <a href="#contatti" class="card-link">Ordina ora →</a>
+            <a href="#contatti" class="card-link" data-i18n="card_2_cta">Ordina ora →</a>
           </div>
         </article>
 
@@ -157,8 +215,8 @@
             <img src="assets/gelato_monoporzioni.png" alt="Le Monoporzioni Perfette" class="product-image">
           </div>
           <div class="product-info">
-            <h3 class="product-title">Le Monoporzioni Perfette</h3>
-            <p class="product-text">
+            <h3 class="product-title" data-i18n="card_3_title">Le Monoporzioni Perfette</h3>
+            <p class="product-text" data-i18n="card_3_desc">
               Piccoli capolavori di pasticceria fredda: un cuore di pan di spagna racchiuso in glasse gourmet e gusti gelato d'autore.
             </p>
           </div>
@@ -169,8 +227,8 @@
             <img src="assets/pasticceria_secca.png" alt="Pasticceria Secca e Granite" class="product-image">
           </div>
           <div class="product-info">
-            <h3 class="product-title">Pasticceria Secca &amp; Granite</h3>
-            <p class="product-text">
+            <h3 class="product-title" data-i18n="card_4_title">Pasticceria Secca &amp; Granite</h3>
+            <p class="product-text" data-i18n="card_4_desc">
               Pasticceria secca artigianale dal forno Favro di Susa e granite siciliane con vera frutta fresca per rinfrescare l'estate.
             </p>
           </div>
@@ -182,16 +240,16 @@
     <section class="services-section" id="servizi">
       <div class="services-container">
         <div class="services-header">
-          <span class="section-subtitle">Oltre il cono</span>
-          <h2 class="section-title">I Nostri Servizi</h2>
+          <span class="section-subtitle" data-i18n="srv_sub">Oltre il cono</span>
+          <h2 class="section-title" data-i18n="srv_title">I Nostri Servizi</h2>
         </div>
-        
+
         <div class="services-list">
           <div class="service-item" id="service-corsi">
             <div class="service-number">01</div>
             <div class="service-body">
-              <h3 class="service-title">Corsi di Gelateria</h3>
-              <p class="service-description">
+              <h3 class="service-title" data-i18n="srv_1_title">Corsi di Gelateria</h3>
+              <p class="service-description" data-i18n="srv_1_desc">
                 Condividiamo l'arte del gelato artigianale attraverso corsi dedicati ad appassionati e aspiranti professionisti del settore.
               </p>
             </div>
@@ -199,8 +257,8 @@
           <div class="service-item" id="service-catering">
             <div class="service-number">02</div>
             <div class="service-body">
-              <h3 class="service-title">Catering per Eventi</h3>
-              <p class="service-description">
+              <h3 class="service-title" data-i18n="srv_2_title">Catering per Eventi</h3>
+              <p class="service-description" data-i18n="srv_2_desc">
                 Portiamo il nostro carretto di gelato o postazioni buffet nei tuoi momenti più importanti: matrimoni, feste private e aziendali.
               </p>
             </div>
@@ -208,8 +266,8 @@
           <div class="service-item" id="service-conto-terzi">
             <div class="service-number">03</div>
             <div class="service-body">
-              <h3 class="service-title">Produzione Conto Terzi</h3>
-              <p class="service-description">
+              <h3 class="service-title" data-i18n="srv_3_title">Produzione Conto Terzi</h3>
+              <p class="service-description" data-i18n="srv_3_desc">
                 Sviluppiamo ricette e produciamo gelato artigianale in esclusiva per ristoranti stellati, bistrot e catene di ristorazione.
               </p>
             </div>
@@ -236,27 +294,27 @@
           </div>
         </div>
         <div class="lab-content">
-          <span class="section-subtitle">Il Laboratorio di Nicolò</span>
-          <h2 class="section-title" id="lab-section-title">Crea il tuo Abbinamento</h2>
-          <p class="section-description" id="lab-section-desc">
+          <span class="section-subtitle" data-i18n="lab_sub">Il Laboratorio di Nicolò</span>
+          <h2 class="section-title" id="lab-section-title" data-i18n="lab_title">Crea il tuo Abbinamento</h2>
+          <p class="section-description" id="lab-section-desc" data-i18n="lab_desc">
             Sperimenta con i gusti simbolo della Gelateria d'Antan e crea la tua combinazione ideale.
           </p>
-          
+
           <div class="flavor-selector">
             <div class="flavor-category">
-              <h4>Seleziona Gusto</h4>
+              <h4 data-i18n="lab_select">Seleziona Gusto</h4>
               <div class="flavor-buttons">
-                <button class="flavor-btn" data-color="#3c2f2f" data-flavor="Fondente d'Antan" onclick="selectFlavor(this, 1)">Cioccolato Fondente</button>
-                <button class="flavor-btn" data-color="#9ab99c" data-flavor="Pistacchio Puro" onclick="selectFlavor(this, 2)">Pistacchio di Bronte</button>
-                <button class="flavor-btn" data-color="#f5e1a4" data-flavor="Crema di Nicolò" onclick="selectFlavor(this, 3)">Crema all'Uovo Classica</button>
-                <button class="flavor-btn" data-color="#e68c85" data-flavor="Fragola di Bosco" onclick="selectFlavor(this, 4)">Fragolina di Bosco</button>
-                <button class="flavor-btn" data-color="#e4d2cc" data-flavor="Nocciola Piemonte" onclick="selectFlavor(this, 5)">Nocciola Trilobata</button>
+                <button class="flavor-btn" data-color="#3c2f2f" data-flavor="Fondente d'Antan" data-i18n="fl_1" onclick="selectFlavor(this, 1)">Cioccolato Fondente</button>
+                <button class="flavor-btn" data-color="#9ab99c" data-flavor="Pistacchio Puro" data-i18n="fl_2" onclick="selectFlavor(this, 2)">Pistacchio di Bronte</button>
+                <button class="flavor-btn" data-color="#f5e1a4" data-flavor="Crema di Nicolò" data-i18n="fl_3" onclick="selectFlavor(this, 3)">Crema all'Uovo Classica</button>
+                <button class="flavor-btn" data-color="#e68c85" data-flavor="Fragola di Bosco" data-i18n="fl_4" onclick="selectFlavor(this, 4)">Fragolina di Bosco</button>
+                <button class="flavor-btn" data-color="#e4d2cc" data-flavor="Nocciola Piemonte" data-i18n="fl_5" onclick="selectFlavor(this, 5)">Nocciola Trilobata</button>
               </div>
             </div>
           </div>
 
           <div class="lab-result">
-            <p>Il tuo cono: <strong id="selected-flavors-text">Seleziona i gusti sopra!</strong></p>
+            <p><span data-i18n="lab_cone_prefix">Il tuo cono:</span> <strong id="selected-flavors-text">Seleziona i gusti sopra!</strong></p>
           </div>
         </div>
       </div>
@@ -266,32 +324,32 @@
     <section class="about-section" id="chi-siamo">
       <div class="about-container">
         <div class="about-image-wrapper">
-          <div class="vintage-badge">Dal 2008</div>
+          <div class="vintage-badge" data-i18n="since_2008">Dal 2008</div>
           <img src="assets/pasticceria_secca.png" alt="Nicolò Arietti in Laboratorio" class="about-image">
         </div>
         <div class="about-content">
-          <span class="section-subtitle">La Nostra Storia</span>
-          <h2 class="section-title">L'Artigiano del Gelato</h2>
-          <p class="about-text">
+          <span class="section-subtitle" data-i18n="about_sub">La Nostra Storia</span>
+          <h2 class="section-title" data-i18n="about_title">L'Artigiano del Gelato</h2>
+          <p class="about-text" data-i18n="about_p1">
             Mi chiamo Nicolò Arietti e da quando ho memoria faccio la cosa più buona e golosa che esista... il Gelato!
           </p>
-          <p class="about-text">
-            La mia avventura ufficiale inizia il 1° maggio del 2008 con l'apertura di <strong>Gelati d'Antan</strong> a Torino. La mia filosofia si fonda sull'eliminazione dei semilavorati e sulla ricerca ossessiva delle migliori materie prime. 
+          <p class="about-text" data-i18n-html="about_p2">
+            La mia avventura ufficiale inizia il 1° maggio del 2008 con l'apertura di <strong>Gelati d'Antan</strong> a Torino. La mia filosofia si fonda sull'eliminazione dei semilavorati e sulla ricerca ossessiva delle migliori materie prime.
           </p>
-          <p class="about-text">
+          <p class="about-text" data-i18n-html="about_p3">
             Questo rigore ci ha portato ad essere insigniti dei prestigiosi <strong>Tre Coni del Gambero Rosso</strong>, un sigillo che premia la nostra dedizione, la nostra creatività e la nostra passione quotidiana.
           </p>
           <div class="about-stats">
             <div class="stat-item">
               <span class="stat-num">18+</span>
-              <span class="stat-label">Anni di Attività</span>
+              <span class="stat-label" data-i18n="stat_years">Anni di Attività</span>
             </div>
             <div class="stat-item">
               <span class="stat-num">100%</span>
-              <span class="stat-label">Naturale</span>
+              <span class="stat-label" data-i18n="stat_natural">Naturale</span>
             </div>
             <div class="stat-item">
-              <span class="stat-num">3 Coni</span>
+              <span class="stat-num" data-i18n="stat_cones_num">3 Coni</span>
               <span class="stat-label">Gambero Rosso</span>
             </div>
           </div>
@@ -303,21 +361,21 @@
     <section class="contact-section" id="contatti">
       <div class="contact-container">
         <div class="contact-info-panel">
-          <span class="section-subtitle">Vieni a trovarci</span>
-          <h2 class="section-title">Informazioni &amp; Contatti</h2>
-          
+          <span class="section-subtitle" data-i18n="contact_sub">Vieni a trovarci</span>
+          <h2 class="section-title" data-i18n="contact_title">Informazioni &amp; Contatti</h2>
+
           <div class="info-list">
             <div class="info-item">
               <div class="info-icon">📍</div>
               <div class="info-text">
-                <h4>Indirizzo</h4>
+                <h4 data-i18n="lbl_address">Indirizzo</h4>
                 <p>Via Nicola Fabrizi, 37/C, 10143 Torino (TO)</p>
               </div>
             </div>
             <div class="info-item">
               <div class="info-icon">📞</div>
               <div class="info-text">
-                <h4>Telefono</h4>
+                <h4 data-i18n="lbl_phone">Telefono</h4>
                 <p><a href="tel:+393314675801">+39 331 467 5801</a></p>
               </div>
             </div>
@@ -332,39 +390,39 @@
 
           <div class="social-links">
             <a href="https://www.instagram.com/gelateriadantan/" target="_blank" rel="noopener" class="social-btn instagram">Instagram</a>
-            <a href="https://g.page/r/CdguW0PD_qgVEBM/review" target="_blank" rel="noopener" class="social-btn google-review">Lascia Recensione Google</a>
+            <a href="https://g.page/r/CdguW0PD_qgVEBM/review" target="_blank" rel="noopener" class="social-btn google-review" data-i18n="google_review">Lascia Recensione Google</a>
           </div>
         </div>
 
         <div class="contact-hours-panel">
-          <h3 class="panel-title">Orari di Apertura</h3>
+          <h3 class="panel-title" data-i18n="hours_title">Orari di Apertura</h3>
           <ul class="hours-list">
             <li>
-              <span class="day">Lunedì</span>
+              <span class="day" data-i18n="day_mon">Lunedì</span>
               <span class="time">15:00 – 22:00</span>
             </li>
             <li>
-              <span class="day">Martedì</span>
+              <span class="day" data-i18n="day_tue">Martedì</span>
               <span class="time">11:30 – 22:00</span>
             </li>
             <li>
-              <span class="day">Mercoledì</span>
+              <span class="day" data-i18n="day_wed">Mercoledì</span>
               <span class="time">11:30 – 22:00</span>
             </li>
             <li>
-              <span class="day">Giovedì</span>
+              <span class="day" data-i18n="day_thu">Giovedì</span>
               <span class="time">11:30 – 22:00</span>
             </li>
             <li>
-              <span class="day">Venerdì</span>
+              <span class="day" data-i18n="day_fri">Venerdì</span>
               <span class="time">11:30 – 22:00</span>
             </li>
             <li>
-              <span class="day">Sabato</span>
+              <span class="day" data-i18n="day_sat">Sabato</span>
               <span class="time">11:00 – 22:00</span>
             </li>
             <li>
-              <span class="day">Domenica</span>
+              <span class="day" data-i18n="day_sun">Domenica</span>
               <span class="time">10:30 – 13:00 / 15:00 – 22:00</span>
             </li>
           </ul>
@@ -378,16 +436,16 @@
     <div class="footer-container">
       <div class="footer-brand">
         <h3>Gelateria d'Antan</h3>
-        <p>Il vero gelato artigianale a Torino.</p>
+        <p data-i18n="footer_tagline">Il vero gelato artigianale a Torino.</p>
       </div>
       <div class="footer-links">
         <ul>
-          <li><a href="https://www.gelateriadantan.it/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></li>
-          <li><a href="https://www.gelateriadantan.it/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://www.gelateriadantan.it/privacy-policy" target="_blank" rel="noopener" data-i18n="privacy">Privacy Policy</a></li>
+          <li><a href="https://www.gelateriadantan.it/cookie-policy" target="_blank" rel="noopener" data-i18n="cookies">Cookie Policy</a></li>
         </ul>
       </div>
       <div class="footer-copy">
-        <p>&copy; 2026 Gelateria d'Antan. Tutti i diritti riservati.</p>
+        <p data-i18n-html="footer_copy">&copy; 2026 Gelateria d'Antan. Tutti i diritti riservati.</p>
       </div>
     </div>
   </footer>
